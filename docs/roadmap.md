@@ -5,6 +5,13 @@
 >
 > Want to pull a feature forward, add support for another hardware target, or propose something not listed here? Contributions outside this baseline are explicitly welcome. Open a [Discussion](https://github.com/merlinseela/i40-saftch/discussions) to align before diving in.
 
+| Status | Meaning |
+| :--- | :--- |
+| 🟩 **Done** | Merged into `main` and Released (tagged) |
+| 🟦 **Active** | In active development on `testing` |
+| ⬛ **Planned** | Scoped for upcoming releases |
+| 🟪 **Future** | Long-term architectural horizon |
+
 ```mermaid
 ---
 config:
