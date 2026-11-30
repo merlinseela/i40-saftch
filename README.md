@@ -2,6 +2,7 @@
 
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue?style=for-the-badge&logo=apache&logoColor=white)](LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=for-the-badge&logo=github&logoColor=white)](CONTRIBUTING.md)
+[![Roadmap](https://img.shields.io/badge/Project-Roadmap-blueviolet?style=for-the-badge&logo=mermaid&logoColor=white)](/docs/roadmap.md)
 
 ## 📖 Overview
 **i40-SAFTCH** is an open-source, distributed Hardware-in-the-Loop (HIL) testing framework designed for Industry 4.0 environments. It provides a decentralized, hardware-independent environment to register, deploy, and continuously test hardware configurations across fleets of edge targets (such as FPGAs and SoC boards like the Zedboard) as if they were standard software components.
