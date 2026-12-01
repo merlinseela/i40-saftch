@@ -7,7 +7,7 @@ from core.enums import Status
 from states.base import BaseState
 from utils.ziparchives import unpack
 
-class DownloadUnpackState(BaseState):
+class UnpackState(BaseState):
     def execute(self, context: JobContext) -> Status:
         print("[I40-SAFTCH-DAEMON] Entering Download state...")
         context.logger.info(f"Attempting download of job Artifacts with job_id: {context.current_job_id}")
