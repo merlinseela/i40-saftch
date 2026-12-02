@@ -11,9 +11,11 @@ from core.context import JobContext
 from core.enums import Status
 from states.polljobs import PollJobsState
 from states.initializeenvironment import InitializeEnvironmentState
-from states.downloadunpack import DownloadUnpackState
+from states.download import DownloadState
+from states.unpack import UnpackState
 from states.testexecution import TestExecutionState
-from states.packupload import PackUploadState
+from states.pack import PackState
+from states.upload import UploadState
 from states.resetenvironment import ResetEnvironmentState
 
 class EdgeAgentDaemon:
@@ -35,22 +37,26 @@ class EdgeAgentDaemon:
             (PollJobsState, Status.FAIL): PollJobsState,
             
             # InitializeEnvironment
-            (InitializeEnvironmentState, Status.SUCCESS): DownloadUnpackState,
+            (InitializeEnvironmentState, Status.SUCCESS): DownloadState,
             # Note: Usually you want another State here, however if anything goes wrong while preparing the Environment for the HiL-Test, the Daemon should crash completely.
             # This is an extreme edge case that points to problems outside the scope of this framework, like RAM-Overflow, broken SD-Card or other critical failures. Check run() below for more context.
 
-            # DownloadUnpackState
-            (DownloadUnpackState, Status.SUCCESS): TestExecutionState,
-            (DownloadUnpackState, Status.FAIL): PackUploadState,
+            # DownloadState
+            (DownloadState, Status.SUCCESS): UnpackState,
+            (DownloadState, Status.FAIL): PackState,
+
+            # UnpackState
+            (UnpackState, Status.SUCCESS): TestExecutionState,
+            (UnpackState, Status.FAIL): PackState,
             
             # TestExecutionState
-            (TestExecutionState, Status.SUCCESS): PackUploadState,
-            (TestExecutionState, Status.FAIL): PackUploadState,
+            (TestExecutionState, Status.SUCCESS): PackState,
+            (TestExecutionState, Status.FAIL): PackState,
             
             # PackUploadState
-            (PackUploadState, Status.SUCCESS): ResetEnvironmentState,
-            (PackUploadState, Status.RETRY): PackUploadState,
-            (PackUploadState, Status.FAIL): ResetEnvironmentState,
+            (UploadState, Status.SUCCESS): ResetEnvironmentState,
+            (UploadState, Status.RETRY): UploadState,
+            (UploadState, Status.FAIL): ResetEnvironmentState,
             
             # ResetEnvironmentState
             (ResetEnvironmentState, Status.SUCCESS): PollJobsState,
