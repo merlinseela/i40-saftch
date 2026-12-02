@@ -52,8 +52,12 @@ class EdgeAgentDaemon:
             # TestExecutionState
             (TestExecutionState, Status.SUCCESS): PackState,
             (TestExecutionState, Status.FAIL): PackState,
-            
-            # PackUploadState
+
+            # PackState
+            (PackState, Status.SUCCESS): UploadState,
+            (PackState, Status.RETRY): PackState,
+
+            # UploadState
             (UploadState, Status.SUCCESS): ResetEnvironmentState,
             (UploadState, Status.RETRY): UploadState,
             (UploadState, Status.FAIL): ResetEnvironmentState,
