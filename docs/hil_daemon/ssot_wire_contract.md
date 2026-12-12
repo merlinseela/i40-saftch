@@ -14,6 +14,6 @@ Once the SSOT Digital Twin definitions are finalized, this document will specify
 - Authentication & Security Headers
 - Endpoint Paths and specifications for:
     - Job Acquisition
-    - Job Artifact Download (`Download`)
+    - Job Artifact Download
     - Job Artifact Upload
 - Error Response Semantics (Standardized HTTP status handling across transient and permanent failures)
