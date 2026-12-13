@@ -15,7 +15,6 @@ from routes.register_fpga_design import RegisterFpgaDesignService
 from routes.job_next import JobNext
 from routes.job_id_next import JobIdNext
 from routes.job_result import JobResult
-
 from utils.m2m_check import m2m_check
 
 # Bootstrapping

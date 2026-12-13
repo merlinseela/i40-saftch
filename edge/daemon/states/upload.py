@@ -6,32 +6,17 @@ import traceback
 from core.context import JobContext
 from core.enums import Status
 from states.base import BaseState
-from utils.ziparchives import pack
 
-class PackUploadState(BaseState):
+class UploadState(BaseState):
     def execute(self, context: JobContext) -> Status:
-        print(f"[I40-SAFTCH-DAEMON] Zipping and uploading results for Job: {context.current_job_id}...")
-        context.logger.info("Zipping and sending results...")
+        print(f"[I40-SAFTCH-DAEMON] Uploading results for Job: {context.current_job_id}...")
+        context.logger.info("Sending results...")
         try:
-            files_to_pack = [context.workspace.get_path_log()]
-
-            if context.workspace.get_path_additional_test_artifacts().exists():
-                for item in context.workspace.get_path_additional_test_artifacts().rglob('*'):
-                    if item.is_file():
-                        files_to_pack.append(item)
-                
-            print("[I40-SAFTCH-DAEMON] Packing artifacts...")    
-            pack(
-                context.workspace.get_path_test_result_zip_archive(),
-                files_to_pack
-                )
-            
             print("[I40-SAFTCH-DAEMON] Pushing test artifact archive to Server...")
             context.api_client.upload_job_results(
                 context.current_job_id,
                 context.workspace.get_path_test_result_zip_archive()
                 )
-            
             print("[I40-SAFTCH-DAEMON] Upload successful.")
             return Status.SUCCESS
             
