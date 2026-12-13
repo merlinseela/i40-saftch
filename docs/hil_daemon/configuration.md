@@ -37,7 +37,7 @@ In alignment with **Fail Fast and Loudly** and **Offensive Programming**:
 ## 3. Parameter Specifications
 
 ### `API_BASE_URL`
-- **Format:** Absolute HTTP(S) base URL pointing to the deployed SSOT Proxy root route (without a trailing slash, or normalized consistently by the transport client).
+- **Format:** Absolute HTTP(S) base URL pointing to the deployed SSOT Proxy root route (without a trailing slash, or normalized consistently by the API client).
 - **Normative Requirements:**
   - The daemon MUST direct all outbound SSOT requests relative to `API_BASE_URL`.
   - Deployments SHOULD use `https://` rather than plain `http://` to protect the `M2M_TOKEN`, job packages, and test results in transit.
@@ -77,14 +77,14 @@ In alignment with **Fail Fast and Loudly** and **Offensive Programming**:
 ### `REST_REQUEST_TIMEOUT`
 - **Format:** Strictly positive integer representing seconds (template baseline: `30`).
 - **Normative Requirements:**
-  - MUST be applied to every outbound request issued by `SSOTTransportClient` (job polling, job archive download, and result archive upload).
-  - If a request exceeds `REST_REQUEST_TIMEOUT`, the transport client MUST abort the request and raise a transport error so the active state can apply its defined failure or retry transition instead of deadlocking the FSM.
+  - MUST be applied to every outbound request issued by `APIClient` (job polling, job archive download, and result archive upload).
+  - If a request exceeds `REST_REQUEST_TIMEOUT`, the API client MUST abort the request and raise an API or network error so the active state can apply its defined failure or retry transition instead of deadlocking the FSM.
 
 ---
 
 ### `REST_RETRY_TIME`
 - **Format:** Strictly positive integer representing seconds (template baseline: `120`).
 - **Normative Requirements:**
-  - When `PollJobs` encounters a network or transport error (`FAIL`), it MUST wait `REST_RETRY_TIME` before re-entering `PollJobs`.
+  - When `PollJobs` encounters a network or API error (`FAIL`), it MUST wait `REST_RETRY_TIME` before re-entering `PollJobs`.
   - When `Upload` encounters an upload error (`RETRY`), it MUST wait `REST_RETRY_TIME` before retrying the upload.
   - `REST_RETRY_TIME` SHOULD be configured conservatively higher than `POLL_INTERVAL_SECONDS` to avoid request storms during SSOT Proxy maintenance or network outages.

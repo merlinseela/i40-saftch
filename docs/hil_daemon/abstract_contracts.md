@@ -22,7 +22,7 @@ classDiagram
         +config: RuntimeConfig
         +workspace: WorkspaceManager
         +logger: LogAggregator
-        +transport: SSOTTransportClient
+        +api_client: APIClient
         +current_job_id: String
     }
 
@@ -52,7 +52,7 @@ classDiagram
         +pack(target_archive_path: Path, source_files: List~Path~) Void
     }
 
-    class SSOTTransportClient {
+    class APIClient {
         <<interface>>
         +get_next_job_id() Optional~String~
         +download_job_archive(job_id: String, destination: Path) Void
@@ -67,7 +67,7 @@ classDiagram
     BaseState ..> JobContext : consumes
     JobContext *-- WorkspaceManager
     JobContext *-- LogAggregator
-    JobContext *-- SSOTTransportClient
+    JobContext *-- APIClient
     HiLTestExecutor ..> JobContext : injected
 ```
 
@@ -95,7 +95,7 @@ Every lifecycle state in the FSM MUST implement a uniform execution contract:
 | `config` | Validated runtime configuration parameters | Read-only after creation |
 | `workspace` | `WorkspaceManager` instance bound to `WORKSPACE_DIR` | Handle immutable; filesystem state managed via lifecycle methods |
 | `logger` | `LogAggregator` instance bound to the workspace job log path | Append-only during job cycle |
-| `transport` | `SSOTTransportClient` instance configured with `API_BASE_URL`, `M2M_TOKEN`, and `REST_REQUEST_TIMEOUT` | Immutable configuration |
+| `api_client` | `APIClient` instance configured with `API_BASE_URL`, `M2M_TOKEN`, and `REST_REQUEST_TIMEOUT` | Immutable configuration |
 | `current_job_id` | Opaque string identifier of the active job | Empty/unset on creation; populated exclusively by `PollJobs` on `SUCCESS` |
 
 ### Lifecycle Invariants
@@ -196,17 +196,17 @@ The `HiLTestExecutor` contract decouples daemon lifecycle management from target
 
 ---
 
-## 8. SSOT Transport Client Contract (`SSOTTransportClient`)
+## 8. API Client Contract (`APIClient`)
 
-The `SSOTTransportClient` isolates all outbound network communication with the SSOT Proxy behind three logical operations:
+The `APIClient` isolates all outbound API communication with the SSOT Proxy behind three logical operations:
 
 | Operation | Inputs | Output / Effect |
 | :--- | :--- | :--- |
-| `get_next_job_id()` | None (uses configured endpoint & M2M credential) | Returns an opaque job identifier string if a pending job exists, or empty/null if no job is queued. Raises/returns a transport error on network failure, timeout, or unexpected HTTP status. |
+| `get_next_job_id()` | None (uses configured endpoint & M2M credential) | Returns an opaque job identifier string if a pending job exists, or empty/null if no job is queued. Raises/returns an API or network error on network failure, timeout, or unexpected HTTP status. |
 | `download_job_archive(job_id, destination)` | Active `job_id`, destination file path | Streams the job's compressed artifact package to `destination`. Implementations SHOULD stream in bounded chunks rather than buffering entire payloads in memory. |
 | `upload_result_archive(job_id, archive_path)` | Active `job_id`, path to packaged result archive | Uploads the result archive for `job_id` to the SSOT Proxy and confirms acceptance. |
 
-### Transport Requirements
+### API Client Requirements
 
 - All requests MUST include the configured M2M authentication credential (`M2M_TOKEN`).
 - All requests MUST enforce `REST_REQUEST_TIMEOUT` so stalled network connections cannot hang the single-threaded FSM indefinitely.

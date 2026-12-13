@@ -31,7 +31,7 @@ flowchart LR
 
 ### Architectural Properties of the Boundary
 
-- **Outbound-Only Transport:** All network connections MUST be initiated by the HiLDaemon toward the SSOT Proxy. The HiLDaemon MUST NOT listen on inbound network sockets for job dispatch or control commands.
+- **Outbound-Only Communication:** All network connections MUST be initiated by the HiLDaemon toward the SSOT Proxy. The HiLDaemon MUST NOT listen on inbound network sockets for job dispatch or control commands.
 - **Decoupling via ACL Proxy:** The HiLDaemon MUST communicate exclusively with the SSOT ACL Proxy and MUST NOT depend directly on underlying  storage schemas or repository protocols.
 - **Self-Paced Pull Intake:** Because a HiLDaemon instance acquires a new job only after completing and tearing down the previous cycle, workload intake naturally matches physical testbench throughput without requiring centralized push scheduling.
 
@@ -72,7 +72,7 @@ flowchart TD
         WS["Workspace Manager"]
         Log["Dual-Channel Logger"]
         Arch["Archive Processor"]
-        Client["SSOT Transport Client"]
+        Client["API Client"]
         Exec["Test Executor Boundary"]
     end
 
@@ -102,7 +102,7 @@ flowchart TD
 | **Workspace Manager** | Manages the sandboxed per-job directory lifecycle (creation, wipe, deletion) and provides a logical path registry so states and test payloads do not hardcode filesystem paths. | [Abstract Contracts](/docs/hil_daemon/abstract_contracts.md) |
 | **Dual-Channel Logger** | Separates local host/operator telemetry (process output) from the structured, UTC-timestamped per-job log file uploaded to the SSOT. | [Abstract Contracts](/docs/hil_daemon/abstract_contracts.md) |
 | **Archive Processor** | Handles compression and decompression of inbound job packages and outbound test result archives. | [Abstract Contracts](/docs/hil_daemon/abstract_contracts.md) |
-| **SSOT Transport Client** | Encapsulates authenticated outbound communication with the SSOT Proxy (job acquisition, artifact download, result upload) with configurable timeouts. | [SSOT Wire Contract](/docs/hil_daemon/ssot_wire_contract.md) |
+| **API Client** | Encapsulates authenticated outbound communication with the SSOT Proxy (job acquisition, artifact download, result upload) with configurable timeouts. | [SSOT Wire Contract](/docs/hil_daemon/ssot_wire_contract.md) |
 | **Test Executor Boundary** | Decoupled invocation point that loads and runs the dynamically delivered test payload while injecting `JobContext`, keeping the daemon core independent of hardware toolchains and test logic. | [Abstract Contracts](/docs/hil_daemon/abstract_contracts.md) |
 | **Runtime Configuration** | Supplies deployment-specific parameters (endpoint, credentials, workspace path, polling/timeout/retry timings) loaded externally from the runtime environment. | [Configuration Parameters](/docs/hil_daemon/configuration.md) |
 

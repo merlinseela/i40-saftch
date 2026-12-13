@@ -3,7 +3,7 @@
 > [!IMPORTANT]
 > **Status: Postponed**
 >
-> The transport-level SSOT Wire Contract is intentionally postponed and will be finalized only after the underlying SSOT Digital Twins (Asset Administration Shell models and submodels) are fully defined.
+> The SSOT Wire Contract is intentionally postponed and will be finalized only after the underlying SSOT Digital Twins (Asset Administration Shell models and submodels) are fully defined.
 
 ---
 
