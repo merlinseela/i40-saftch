@@ -4,6 +4,10 @@
 >
 > This documentation defines the **language- and hardware-agnostic specification** of the i40-SAFTCH HiLDaemon. It serves as the authoritative architectural baseline that concrete target implementations (in any programming language and/or on any edge hardware) must conform to.
 
+> [!INFO]
+>
+> The documentation follows BCP 14 ([RFC 8174](https://www.rfc-editor.org/rfc/rfc8174))
+
 ---
 
 ## Overview
