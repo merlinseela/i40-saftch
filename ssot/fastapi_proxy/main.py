@@ -4,20 +4,32 @@ from typing import Optional
 from pathlib import Path
 from datetime import datetime
 # Third Party Imports
+from dotenv import dotenv_values
 from fastapi import FastAPI, Depends, Request, File, UploadFile, Form, HTTPException
 from fastapi.responses import HTMLResponse, FileResponse
 import uvicorn
 # Local Imports
-from core.context import SSOTContext
-from services.landing_page import get_landing_page
-from routes.register_device import RegisterDeviceService
-from routes.register_fpga_design import RegisterFpgaDesignService
-from routes.job_next import JobNext
-from routes.job_id_next import JobIdNext
-from routes.job_result import JobResult
-from utils.m2m_check import m2m_check
+from adapters.aas.aas_templates import AasTemplates
+from adapters.aas.basyx_client import BasyxAPIClient
+from entrypoints.landing_page import get_landing_page
+from entrypoints.security import m2m_check
+from services.register_device import RegisterDeviceService
+from services.register_fpga_design import RegisterFpgaDesignService
+from services.job_next import JobNext
+from services.job_id_next import JobIdNext
+from services.job_result import JobResult
 
 # Bootstrapping
+class SSOTContext:
+    """
+    Custom Data Class to house and share information across the SSOT.
+    """
+    def __init__(self):
+        # Bootstrapping Environment Values and Core/Utility Classes
+        self.ssot_environment: dict = dotenv_values(".env")
+        self.basyxclient: BasyxAPIClient = BasyxAPIClient(self.ssot_environment['BASYX_AAS_ENVIRONMENT'])
+        self.aas_templates: AasTemplates = AasTemplates()
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     ssot_context = SSOTContext()
